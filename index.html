@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFES - Medical Facilities Empanelment System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-hospital"></i>
+                <span>MFES</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="hospitals.html">Empanelled Hospitals</a></li>
+                <li><a href="appointment.html">Book Appointment</a></li>
+                <li><a href="#schemes">Health Schemes</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li id="loginMenuItem">
+                    <button class="login-btn-nav" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </li>
+                <li id="userMenuItem" style="display: none;">
+                    <div class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span id="userEmail"></span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Search Box -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Find Your Trusted Healthcare Partner</h1>
+            <p class="hero-subtitle">Empanelment & Appointment System for Seamless Healthcare Services</p>
+            
+            <!-- Search Container with Tabs -->
+            <div class="search-container">
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-tab="find-hospital">
+                        <i class="fas fa-search"></i> Find Hospital
+                    </button>
+                    <button class="tab-btn" data-tab="book-appointment">
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </button>
+                </div>
+                
+                <!-- Find Hospital Tab Content -->
+                <div class="tab-content active" id="find-hospital">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search by hospital name, city, or specialty..." class="search-input">
+                        <select class="search-select">
+                            <option value="">All Specialties</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="gynecology">Gynecology</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="oncology">Oncology</option>
+                        </select>
+                        <select class="search-select">
+                            <option value="">Select City</option>
+                            <option value="delhi">Delhi</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="bangalore">Bangalore</option>
+                            <option value="chennai">Chennai</option>
+                            <option value="kolkata">Kolkata</option>
+                            <option value="hyderabad">Hyderabad</option>
+                        </select>
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Book Appointment Tab Content -->
+                <div class="tab-content" id="book-appointment">
+                    <div class="search-box">
+                        <input type="text" placeholder="Enter Hospital Name..." class="search-input">
+                        <select class="search-select">
+                            <option value="">Select Department</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="gynecology">Gynecology</option>
+                            <option value="neurology">Neurology</option>
+                        </select>
+                        <input type="date" class="search-input" min="">
+                        <button class="search-btn">
+                            <i class="fas fa-calendar-check"></i> Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Schemes Section -->
+    <section id="schemes" class="schemes-section">
+        <div class="container">
+            <h2 class="section-title">Government Health Schemes</h2>
+            <p class="section-subtitle">Explore various health insurance schemes available for you</p>
+            
+            <div class="schemes-grid">
+                <!-- Ayushman Bharat -->
+                <div class="scheme-card">
+                    <div class="scheme-icon">
+                        <i class="fas fa-shield-heart"></i>
+                    </div>
+                    <h3>Ayushman Bharat</h3>
+                    <p>PM-JAY provides health coverage of ₹5 lakh per family per year for secondary and tertiary care hospitalization.</p>
+                    <a href="#" class="scheme-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- CGHS -->
+                <div class="scheme-card">
+                    <div class="scheme-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>CGHS</h3>
+                    <p>Central Government Health Scheme provides comprehensive healthcare facilities to Central Government employees and pensioners.</p>
+                    <a href="#" class="scheme-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- ESI -->
+                <div class="scheme-card">
+                    <div class="scheme-icon">
+                        <i class="fas fa-briefcase-medical"></i>
+                    </div>
+                    <h3>ESI Scheme</h3>
+                    <p>Employees' State Insurance provides medical care and cash benefits to industrial workers and their dependents.</p>
+                    <a href="#" class="scheme-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- State Schemes -->
+                <div class="scheme-card">
+                    <div class="scheme-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>State Health Schemes</h3>
+                    <p>Various state-specific health insurance schemes offering coverage to residents of respective states.</p>
+                    <a href="#" class="scheme-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- ECHS -->
+                <div class="scheme-card">
+                    <div class="scheme-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>ECHS</h3>
+                    <p>Ex-Servicemen Contributory Health Scheme provides quality healthcare to ex-servicemen and their dependents.</p>
+                    <a href="#" class="scheme-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- RSBY -->
+                <div class="scheme-card">
+                    <div class="scheme-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>RSBY</h3>
+                    <p>Rashtriya Swasthya Bima Yojana provides health insurance coverage for Below Poverty Line families.</p>
+                    <a href="#" class="scheme-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- JSSK -->
+                <div class="scheme-card">
+                    <div class="scheme-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>JSSK</h3>
+                    <p>Janani Shishu Suraksha Karyakram ensures free delivery, including C-section, and postnatal care for mothers and infants.</p>
+                    <a href="#" class="scheme-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- PMSSY -->
+                <div class="scheme-card">
+                    <div class="scheme-icon">
+                        <i class="fas fa-hospital-alt"></i>
+                    </div>
+                    <h3>PMSSY</h3>
+                    <p>Pradhan Mantri Swasthya Suraksha Yojana aims to correct regional imbalances in healthcare infrastructure.</p>
+                    <a href="#" class="scheme-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Contact Information -->
+                <div class="footer-col">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>123 Healthcare Avenue, Medical District<br>New Delhi - 110001, India</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+91-11-2345-6789<br>+91-11-2345-6790</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@mfes.gov.in<br>support@mfes.gov.in</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="hospitals.html">Empanelled Hospitals</a></li>
+                        <li><a href="#appointment">Book Appointment</a></li>
+                        <li><a href="#schemes">Health Schemes</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Patient Guidelines</a></li>
+                        <li><a href="#">Grievance Portal</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Important Links -->
+                <div class="footer-col">
+                    <h3>Important Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Ministry of Health & Family Welfare</a></li>
+                        <li><a href="#">National Health Authority</a></li>
+                        <li><a href="#">PM-JAY Portal</a></li>
+                        <li><a href="#">CGHS Website</a></li>
+                        <li><a href="#">Health Insurance</a></li>
+                        <li><a href="#">Emergency Helpline</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 MFES - Medical Facilities Empanelment System. All rights reserved.</p>
+                <p class="disclaimer">Designed and developed for seamless healthcare services.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <div class="login-container">
+                <div class="login-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Patient Login</h2>
+                    <p>Please login to book appointments</p>
+                </div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <div id="loginError" class="error-message" style="display: none;"></div>
+                    <button type="submit" class="login-submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="login-footer">
+                    <p>Demo Credentials:</p>
+                    <p><strong>Email:</strong> team8seproject@gmail.com</p>
+                    <p><strong>Password:</strong> saurabh@team8</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
+
+
